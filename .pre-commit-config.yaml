@@ -1,8 +1,14 @@
 repos:
 -   repo: local
     hooks:
+    -   id: trailing-whitespace
+        name: Trailing Whitespace
+        entry: python -c "import sys; [open(f, 'rb+').write(open(f, 'rb').read().rstrip() + b'\n') for f in sys.argv[1:]]"
+        language: system
+        types: [text]
     -   id: gitleaks
         name: Gitleaks (local)
         entry: ./gitleaks.exe protect --staged --verbose
         language: system
         pass_filenames: false
+
